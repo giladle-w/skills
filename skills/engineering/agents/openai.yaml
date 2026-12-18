@@ -1,5 +1,0 @@
-interface:
-  display_name: "Engineering"
-  short_description: "Build or refactor Go: pure core, hexagon, types, O(1), test pyramid"
-policy:
-  allow_implicit_invocation: true
