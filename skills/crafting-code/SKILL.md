@@ -35,7 +35,7 @@ Choose Refactor when the request asks to reshape, clean up or make mergeable cod
 - **Nil Discipline.** A value can be absent, a call can fail, or you're about to write `== nil`. Use comma-ok, `(T, error)`, value-type optionals and nilaway; no `Option`/`Result` libraries.
 - **Intention-Revealing Names.** Naming anything, or deciding whether to split or inline a function. The signature predicts the body, with one level of abstraction per function.
 - **Tell, Don't Ask.** A function that reads another value's fields to decide something, or chains calls through objects. Put the decision on the data, and talk only to direct collaborators.
-- **Right Data Structure.** A new collection, or a loop that searches one. Choose by the read pattern, index once, aim for O(1).
+- **Foundational Thinking** (pstack's `principle-foundational-thinking`, not a `craft-*` leaf). Choosing core types and data structures before logic. Get the data shape right, trace every access pattern, and match each structure to its dominant reads.
 
 **Architecture**
 
