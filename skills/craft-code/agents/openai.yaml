@@ -1,0 +1,5 @@
+interface:
+  display_name: "Craft Code"
+  short_description: "Write or refactor code (Go-first): pure core, hexagon, types, O(1), test pyramid"
+policy:
+  allow_implicit_invocation: true
