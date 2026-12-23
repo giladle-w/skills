@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Fast Libraries
 
-For a few jobs the standard library is far from the fastest option, and a faster library with the same API costs almost no readability. Default to the fast library for these jobs. Choose by benchmarks run on the architecture you deploy to, not by reputation: on arm64, `sonic` marshalled slower than `encoding/json`, and `simdjson-go` refused to run at all.
+For a few jobs the standard library is far from the fastest option, and a faster library with the same API costs almost no readability. Default to the fast library for these jobs when the repository has not chosen one. Its existing choice wins, such as zap for logging. Choose by benchmarks run on the architecture you deploy to, not by reputation: on arm64, `sonic` marshalled slower than `encoding/json`, and `simdjson-go` refused to run at all.
 
 | Job | Use | Measured vs. stdlib (Go 1.26, arm64) | Caveat |
 | --- | --- | --- | --- |

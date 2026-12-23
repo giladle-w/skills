@@ -1,13 +1,27 @@
 ---
 name: craft-code
-description: "The golden path for writing code that stays cheap to change: a pure core behind ports, precise types, O(1) data structures, an acyclic import graph, SOLID and the test pyramid. Use whenever you write, change, or refactor code. Examples and tooling are Go."
+description: "How to write code that stays cheap to change: a pure core behind ports, precise types, matched data structures, an acyclic import graph and tests at the cheapest level. Use whenever you write, change or refactor code in any language."
 ---
 
-# Crafting Go code
+# Crafting code
 
-Write Go the way a Haskell programmer would if Go were the only language they had. The heart of it is a **pure core**: total functions over precise types. Around it sits a thin **imperative shell** of adapters that does all the I/O. The reader is a human who skims: every name reads true at a glance, every package changes for one reason, and every change lands in one place.
+Put the business rules in a **pure core** of functions over precise types. Put all I/O in a thin **shell** of adapters around it. The reader skims: every name reads true at a glance, every module changes for one reason, and every change lands in one place.
 
-Each principle below is a leaf at `../principle-<name>/SKILL.md`, relative to this file. Read the leaf in full before you apply its principle. In your reply, name each principle that shaped a decision and the choice it changed. Cite only leaves you read this session.
+Each principle below is a leaf at `../principle-<name>/SKILL.md`, relative to this file. Read the leaf before you apply its principle. Many leaves show Go examples. In another language, keep the rule and use that language's own form.
+
+## Read the language file first
+
+- **Go:** [GO.md](GO.md)
+- **TypeScript:** the **typescript-best-practices** skill
+- **Any other language:** the repository's own standards and check commands
+
+The repository's libraries, linters and layout win over every recommendation here. When it requires a library, use that library even if a leaf names a different one.
+
+## How much structure
+
+- **New feature:** use the full structure in [FEATURE.md](FEATURE.md).
+- **Small change in good code:** follow the pattern that is there.
+- **Change in code that breaks these principles:** improve the part you have to touch, and pin its behavior first. This wins over the smallest diff.
 
 ## Modes
 
@@ -20,9 +34,9 @@ Choose Refactor when the request asks to reshape, clean up or make mergeable cod
 
 ## Commit and push
 
-- **One verified unit is one commit.** Before each commit, `gofmt -l .` prints nothing and `go vet ./...` passes. A unit is the smallest step that ends with its own tests passing: the domain types compile, the core passes its unit tests, an adapter passes its component test. The commit message says what the code can do now.
+- **One verified unit is one commit.** Before each commit, the formatter and the fast static checks pass. A unit is the smallest step that ends with its own tests passing: the domain types compile, the core passes its unit tests, an adapter passes its component test. The commit message says what the code can do now.
 - **Push when the unit's own tests pass.** Push right away so CI runs the full suite while you start the next unit. Never wait idle on a slow local suite.
-- **CI decides when the work is done.** A failing CI run gets a follow-up commit. A pushed commit is never amended or force-pushed. To bring a branch up to date, merge the base branch into it rather than rebasing.
+- **CI decides when the work is done.** A failing CI run gets a follow-up commit. To update the branch, follow [PR-RULES.md](../gl-mode/PR-RULES.md).
 
 ## Principles
 
@@ -30,9 +44,7 @@ Choose Refactor when the request asks to reshape, clean up or make mergeable cod
 
 - **Ubiquitous Language.** Naming domain types, packages or use cases, or when two features share a concept. The business's words, with one model per bounded context translated at its edges.
 - **Model the Domain.** Stateful logic, heavy branching, or a shape assumption repeated across files. Encode the domain in a structure instead of conditionals.
-- **Type System Discipline.** Any type or signature. Make illegal states unrepresentable, brand primitives, parse at boundaries.
-- **Precise Types.** Declaring a Go type. Unexported fields behind a parse constructor, sealed-interface sum types, useful-or-impossible zero values.
-- **Nil Discipline.** A value can be absent, a call can fail, or you're about to write `== nil`. Use comma-ok, `(T, error)`, value-type optionals and nilaway; no `Option`/`Result` libraries.
+- **Precise Types.** Any type or signature. Make illegal states unrepresentable, brand primitives, parse at boundaries.
 - **Intention-Revealing Names.** Naming anything, or deciding whether to split or inline a function. The signature predicts the body, with one level of abstraction per function.
 - **Tell, Don't Ask.** A function that reads another value's fields to decide something, or chains calls through objects. Put the decision on the data, and talk only to direct collaborators.
 - **Foundational Thinking.** Choosing core types and data structures before logic. Get the data shape right, trace every access pattern, and match each structure to its dominant reads.
@@ -40,20 +52,18 @@ Choose Refactor when the request asks to reshape, clean up or make mergeable cod
 **Architecture**
 
 - **Functional Core.** Business logic. Pure functions from values to values, with effects pushed out to the shell.
-- **Hexagonal Ports.** A feature that touches I/O, a framework or another feature. The core owns the ports, adapters implement them, `cmd/` wires them.
-- **Acyclic Dependencies.** Adding an import or placing new code. The import graph is a DAG pointing toward stability, enforced by `depguard`.
-- **SOLID.** Shaping packages, interfaces and variants. Each letter mapped to its Go construct.
+- **Hexagonal Ports.** A feature that touches I/O, a framework or another feature. The core owns the ports, adapters implement them, and the entry point wires them.
+- **Acyclic Dependencies.** Adding an import or placing new code. The import graph has no cycles, points toward stable code, and a linter enforces it.
+- **SOLID.** Shaping modules, interfaces and variants.
 - **Boundary Discipline.** Validation, error handling or framework adapters. Guards at the edge, trusted types inside.
 - **Errors as Values.** A function that can fail. Domain errors, translated by adapters, wrapped at each boundary.
 
 **Runtime**
 
 - **Measure Before Optimizing.** Trading readability for speed, or reporting a speedup. Require a benchmark and a profile.
-- **Fast Libraries.** Choosing a library for logging, JSON, hashing or compression. Use zerolog, go-json, xxhash or klauspost, chosen by benchmarks on the production architecture.
-- **Zero Allocation.** A hot path that a profile has named. Reach 0 allocs/op with `sync.Pool`, `atomic.Pointer` snapshots and append-style APIs, then lock it in with `AllocsPerRun`.
 - **Stability Patterns.** An adapter calling over the network. Deadlines, safe retries, circuit breakers and bulkheads.
-- **Concurrency by Ownership.** A `go` statement, channel or mutex. Every goroutine has an owner and a stop, and fan-out uses errgroup.
-- **Observability in the Shell.** Logs, metrics or traces. Use zerolog and dd-trace-go in the shell only. The core returns events.
+- **Concurrency by Ownership.** Starting concurrent work or sharing state. Every task has an owner and a stop.
+- **Observability in the Shell.** Logs, metrics or traces. Emit them in the shell only. The core returns events.
 
 **Verification**
 
@@ -63,7 +73,3 @@ Choose Refactor when the request asks to reshape, clean up or make mergeable cod
 - **Property-Based Tests.** A pure function with an invariant, or a parser of untrusted input. Properties over generated inputs, plus fuzzing.
 - **Characterization Tests.** Changing code that lacks trusted tests. Pin today's behavior, refactor under green, then change behavior.
 - **Prove It Works.** Before declaring done. Check the real artifact, not a proxy.
-
-## Shared with pstack
-
-The leaves use pstack's `principle-*` prefix, so each principle is installed once. Six leaves are verbatim copies of pstack's: Model the Domain, Type System Discipline, Boundary Discipline, Test Behavior Not Implementation, Prove It Works and Foundational Thinking. The pack works without pstack, and with pstack installed the copies are identical, so `poteto-mode` cites the same files.
