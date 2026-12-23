@@ -49,5 +49,5 @@ when GraphQL is low.
   and always when it is `DIRTY`.
 - If another PR makes this one obsolete, unwatch, report it, and ask before
   closing unless closure was authorized.
-- Merge only if explicitly requested or when **full-pr** is running. Otherwise
+- Merge only if explicitly requested or when **full-send** is running. Otherwise
   unwatch and report that the PR is ready.

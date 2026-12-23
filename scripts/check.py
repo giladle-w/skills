@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "skills"
 NAMES = {p.name for p in ROOT.iterdir() if p.is_dir()}
 REMOVED = {
     "poteto-mode", "poteto-help", "setup-pstack", "no-comments", "make-bot-ui", "automate-me",
-    "sol-loop", "interrogate", "full-send", "full-stop", "reflect", "principle-type-system-discipline",
+    "sol-loop", "interrogate", "full-stop", "reflect", "principle-type-system-discipline",
     "type-system-discipline", "codebase-design",
 }
 errors = []

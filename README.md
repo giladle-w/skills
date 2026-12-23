@@ -4,8 +4,9 @@ One engineering workflow for AI coding agents: understand, design, build, check,
 
 - **`gl-mode`** is the entry point. It matches a task to its steps and names the skills to use.
 - **`craft-code`** is how code gets written, in any language. Go rules are in its `GO.md`.
-- **`full-pr`** takes a change to a merged PR. A human always approves.
-- **`gl-mode/PR-RULES.md`** holds the only copy of the rules for drafts, rebases, approval and merging.
+- **`full-pr`** takes a change to a green PR and stops, so you can review it.
+- **`full-send`** continues until the PR merges. It asks people for review in Slack, and a human always approves.
+- **`gl-mode/PR-RULES.md`** holds the only copy of the rules for size, drafts, rebases, approval and merging.
 
 ## Install
 
@@ -17,7 +18,7 @@ Install every skill, because they read each other from sibling folders.
 
 ## Set up
 
-`full-pr` asks a default reviewer for review in Slack. Name that person in your global agent instructions, not in this repository:
+`full-send` asks a default reviewer for review in Slack. Name that person in your global agent instructions, not in this repository:
 
 ```md
 - Default PR reviewer: <full name>

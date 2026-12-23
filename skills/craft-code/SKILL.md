@@ -21,7 +21,8 @@ The repository's libraries, linters and layout win over every recommendation her
 
 - **New feature:** use the full structure in [FEATURE.md](FEATURE.md).
 - **Small change in good code:** follow the pattern that is there.
-- **Change in code that breaks these principles:** improve the part you have to touch, and pin its behavior first. This wins over the smallest diff.
+- **Change in code someone else owns:** make the smallest change that works, in the pattern that is there. [PR-RULES.md](../gl-mode/PR-RULES.md) says how to check ownership.
+- **Change in code the user owns that breaks these principles:** improve the part you have to touch, and pin its behavior first. This wins over the smallest diff.
 
 ## Modes
 

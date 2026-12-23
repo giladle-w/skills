@@ -17,7 +17,7 @@ When two instructions disagree, follow the first one in this list that covers th
 4. This skill and [PR-RULES.md](PR-RULES.md).
 5. Any other skill in this pack.
 
-**craft-code** wins over **principle-laziness-protocol** when the existing code breaks the **craft-code** principles. Improve the code you have to touch, and leave unrelated code alone. When the existing code is already good, make the smallest change.
+**craft-code** wins over **principle-laziness-protocol** when the existing code breaks the **craft-code** principles. Improve the code you have to touch, and leave unrelated code alone. This applies only to code the user owns. When someone else owns the code, or it is already good, make the smallest change. [PR-RULES.md](PR-RULES.md) says how to check ownership.
 
 ## Start
 
@@ -37,7 +37,7 @@ When two instructions disagree, follow the first one in this list that covers th
 | A plan for several PRs | `playbooks/multi-phase-plan.md` |
 | A live process or a captured trace | `playbooks/runtime-forensics.md` or `playbooks/trace-forensics.md` |
 | Pixel-exact UI work | `playbooks/visual-parity.md` |
-| A PR that already exists | **full-pr** to finish it, **babysit-pr** to watch it, `playbooks/babysit.md` for a stack or a single status check, **takeover** for someone else's, **modernize** for an old one |
+| A PR that already exists | **full-pr** to make it green for the user's review, **full-send** to continue until it merges, **babysit-pr** to watch it, `playbooks/babysit.md` for a stack or a single status check, **takeover** for someone else's, **modernize** for an old one |
 | Long unattended work | `playbooks/autonomous-run.md` with **show-me-your-work** |
 | Stopping early | `playbooks/pause-safely.md` |
 | Writing or testing a skill | `playbooks/authoring-a-skill.md` or `playbooks/eval.md` |
@@ -50,12 +50,14 @@ When two instructions disagree, follow the first one in this list that covers th
 2. **Design.** Use **architect** when the change crosses a function boundary. Prototype a choice that an experiment can settle.
 3. **Build.** Use **craft-code** for every code change. Use **tdd** for behavior with a cheap test, and **diagnosing-bugs** for a bug.
 4. **Check.** Run the real app, endpoint or script and read its output. Use **blast-radius** when the change can break code outside the diff. Use **code-review** to check the repository's standards and the ticket. Use **council** when the user asks for it or the change touches auth, money, stored data or concurrency.
-5. **Ship.** Use **full-pr**.
+5. **Ship.** Use **full-pr**, which stops at a green PR for the user to review. Use **full-send** only when the user asks for it.
 6. **Close.** Use **handoff** to move the work to a new session. Use **retro** to find what slowed the session down, and **correct** to turn a repeated mistake into a check.
 
 ## Subagents
 
-Delegation is optional. Delegate parallel work that touches separate files, and reading that would fill the main context. Write the code yourself when one agent is enough.
+Delegation is optional. Delegate parallel work that touches separate files. Write the code yourself when one agent is enough.
+
+Prefer a subagent when you need only the conclusion: research, a search across many files, a long log or transcript, a summary of a document or thread, or a comparison of options. Ask it for a short answer with a source for each claim, and check the claims your decision depends on.
 
 Prefer a fresh agent for the review of a diff that changes behavior, because the author of a change misses its own wrong assumptions. When the repository requires an independent review, use one. Otherwise you may run **code-review** yourself.
 
@@ -90,7 +92,7 @@ Read a principle's file when it applies to a decision, and name the principle in
 - **principle-guard-the-context-window**: when output or files are large.
 - **principle-never-block-on-the-human**: when you want to ask about reversible work.
 - **principle-encode-lessons-in-structure**: when you write the same instruction twice.
-- **principle-laziness-protocol**: when the existing code is already good.
+- **principle-laziness-protocol**: when someone else owns the code, or it is already good.
 
 ## Reply
 

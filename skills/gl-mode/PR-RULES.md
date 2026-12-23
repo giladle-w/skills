@@ -2,6 +2,16 @@
 
 Every skill in this pack that opens, updates, watches or merges a PR follows these rules.
 
+## Size and ownership
+
+Before you design the change, read `CODEOWNERS` for the paths it touches. The last matching line in the file decides who owns a path. The user owns the path when that line lists them or a team they belong to. Check the team with `gh api orgs/<org>/teams/<team>/memberships/<login>`. If you cannot tell, treat the path as not owned.
+
+- **The user owns every path.** The PR can be big when the change needs it. Keep it to one goal, and improve poor code with **craft-code**.
+- **Someone else owns a path.** Make the PR small and easy to review. Aim for fewer than 100 added and 100 removed lines, not counting generated files. Follow **principle-laziness-protocol**: change only what the goal needs, keep the pattern that is there, and tell the user about any cleanup you left out.
+- **Mixed ownership.** Split the work by owner when each PR works on its own. Put the small PR first when the other needs it. Do not split further than that, because many PRs also cost reviewers time.
+
+If the repository has no `CODEOWNERS`, the user owns the paths only when the repository is theirs.
+
 ## Title and body
 
 The repository's PR template and title format win. Fill in every section of the template. Use the format in **file-pr** only for what the repository does not specify.
@@ -28,4 +38,4 @@ Keep the tests that **tdd** says to keep. Put the proof from temporary tests in 
 - A human approves. Never approve for the user, and never use `--admin` or another bypass.
 - Turn on auto-merge as soon as the PR is ready when the base branch requires a code owner's approval and the code owners are people. A bot cannot satisfy that rule. Check with `gh api repos/<owner>/<repo>/rules/branches/<base>`, the branch protection settings and `CODEOWNERS`.
 - In any other repository, leave auto-merge off until a human approves the current head. Then turn it on, or merge if the repository does not support it.
-- Merge or turn on auto-merge only when **full-pr** is running and the user did not say to hold the merge.
+- Merge or turn on auto-merge only when **full-send** is running and the user did not say to hold the merge.

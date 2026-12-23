@@ -32,7 +32,7 @@ SOFTWARE.
 
 ## tstack, https://github.com/t3dotgg/tstack
 
-Skills: `babysit-pr`, `catch-up`, `council`, `file-pr`, `full-pr`, `leaving-pr-comments`, `modernize`, `takeover`.
+Skills: `babysit-pr`, `catch-up`, `council`, `file-pr`, `full-pr`, `full-send`, `leaving-pr-comments`, `modernize`, `takeover`.
 
 ```text
 MIT License
