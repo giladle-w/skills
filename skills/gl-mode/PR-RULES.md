@@ -25,11 +25,11 @@ Open a PR only when all of these are true:
 - Every review finding is fixed, or rejected with a reason.
 - No question about the change is open.
 
-**If you cannot check something, tell the user before you open the PR.** Say what is unchecked, why, what could break, and what would make it checkable. Then wait for the user's decision. If they accept the risk, name it in the PR body. A check that only CI can run does not count as unchecked, because the PR is what runs it.
+**If you cannot check something, tell the user before you open the PR.** Say what is unchecked, why, what could break, and what would make it checkable. Then wait for the user's decision. If they accept the risk, name it in the PR body. A test suite that only CI can run does not count as unchecked, but the changed behavior itself does.
 
 When you find an unchecked behavior or an open issue on a PR that already exists, tell the user at once. Do not call the PR ready until it is settled.
 
-Open the PR ready for review, not as a draft. Keep unfinished work on the branch without a PR. If an open PR needs several more pushes, turn it back into a draft until the work is finished, so that unfinished commits do not use CI.
+Open the PR ready for review, not as a draft. Keep unfinished work on the branch without a PR. If an open PR needs several more pushes, turn it back into a draft until the work is finished, so that unfinished commits do not use CI. Mark it ready as soon as the list above is true again.
 
 ## Updating the branch
 
@@ -46,6 +46,6 @@ Keep the tests that **tdd** says to keep. Put the proof from temporary tests in 
 ## Approval and merge
 
 - A human approves. Never approve for the user, and never use `--admin` or another bypass.
-- Turn on auto-merge as soon as the PR is ready when the base branch requires a code owner's approval and the code owners are people. A bot cannot satisfy that rule. Check with `gh api repos/<owner>/<repo>/rules/branches/<base>`, the branch protection settings and `CODEOWNERS`.
-- In any other repository, leave auto-merge off until a human approves the current head. Then turn it on, or merge if the repository does not support it.
+- Turn on auto-merge as soon as the PR is ready when the base branch requires a code owner's approval, every changed path has a code owner, and the code owners are people. A bot cannot satisfy that rule. Check with `gh api repos/<owner>/<repo>/rules/branches/<base>`, the branch protection settings and `CODEOWNERS`.
+- In any other case, leave auto-merge off until a human approves the current head. Then turn it on, or merge if the repository does not support it.
 - Merge or turn on auto-merge only when **full-send** is running and the user did not say to hold the merge.

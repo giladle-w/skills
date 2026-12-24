@@ -16,7 +16,7 @@ still belongs.
 
 - Use a disposable worktree if the active checkout is dirty or in use.
 - Modernizing authorizes merging the base into the PR branch and pushing
-  it, nothing else. Never merge the PR, close, retarget, or post unasked PR comments (`leaving-pr-comments` if
+  it, nothing else, unless the user asked for a rebase. Never merge the PR, close, retarget, or post unasked PR comments (`leaving-pr-comments` if
   asked).
 
 ## Check intent and drift

@@ -59,7 +59,7 @@ work is still needed or when dropping is a borderline call.
      if the active one has uncommitted user edits), check that the
      diff against the base still matches the goal, run focused checks for the
      touched area, and push.
-   - With no PR yet, rebase a clean local branch onto latest base and leave
+   - With no PR yet, merge the latest base into a clean local branch and leave
      dirty edits untouched.
 2. **ELI5:** Summarize in plain English so the
    user can scan it in 15 seconds (no commit logs or diff play-by-play):

@@ -20,7 +20,7 @@ It does not authorize deploys, data deletion, other Slack messages, or changes t
 
 ## Steps
 
-1. **Get the PR green.** Follow steps 1 to 5 of [full-pr](../full-pr/SKILL.md), which include its four-agent review, but leave auto-merge as it is.
+1. **Get the PR green.** Follow steps 1 to 5 of [full-pr](../full-pr/SKILL.md), which include its four-agent review, but turn auto-merge off only when the PR rules or the user require it.
 2. **Turn on auto-merge** when the PR rules allow it.
 3. **Ask for review.** Do this once the required checks pass, apart from checks that wait for an approval. See the next section.
 4. **Stay until it merges.** Keep watching. Fix new failures, conflicts and comments. When the PR merges, read its state from GitHub to confirm it.

@@ -27,7 +27,7 @@ When two instructions disagree, follow the first one in this list that covers th
 
 | Task | Steps |
 |---|---|
-| A big feature: more than one PR, a new service, table or public API, or code several teams own | `playbooks/big-feature.md`: reframe it, then show the user the High Level Design and Low Level Design before you build |
+| A big feature: too large for one PR, or a new service, table or public API | `playbooks/big-feature.md`: reframe it, then show the user the High Level Design and Low Level Design before you build |
 | Other new behavior | `playbooks/feature.md` |
 | Broken behavior | `playbooks/bug-fix.md` |
 | Same behavior, better structure | `playbooks/refactoring.md` |
@@ -50,7 +50,7 @@ When two instructions disagree, follow the first one in this list that covers th
 1. **Understand.** Use **reframe** when the feature is big or the user lacks the words for the problem. Use **grill-me** when the plan has open decisions. Use **how** and **why** before you change code you do not know.
 2. **Design.** For a big feature, write both designs and wait for the user's approval. Use **architect** when the change crosses a function boundary. Prototype a choice that an experiment can settle.
 3. **Build.** Use **craft-code** for every code change. Use **tdd** for behavior with a cheap test, and **diagnosing-bugs** for a bug.
-4. **Check.** Run the real app, endpoint or script and read its output. If you cannot check something, tell the user before you open a PR. Use **blast-radius** when the change can break code outside the diff. Use **code-review** to check the repository's standards and the ticket. **full-pr** and **full-send** run **council** and two regression reviewers on every change.
+4. **Check.** Run the real app, endpoint or script and read its output. If you cannot check something, tell the user before you open a PR. Use **blast-radius** when the change can break code outside the diff. Use **code-review** to check the repository's standards and the ticket. **full-pr** and **full-send** run **council** and two regression reviewers on every change. When neither one runs, use **council** if the user asks for it or the change touches auth, money, stored data or concurrency.
 5. **Ship.** Use **full-pr**, which stops at a green PR for the user to review. Use **full-send** only when the user asks for it.
 6. **Close.** Use **handoff** to move the work to a new session. Use **retro** to find what slowed the session down, and **correct** to turn a repeated mistake into a check.
 

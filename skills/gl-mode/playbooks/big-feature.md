@@ -1,6 +1,6 @@
 ### Big feature
 
-A feature is big when any of these is true: it needs more than one PR, it adds a service, a table or a public API, or it changes code that several teams own. When you are not sure, treat it as big.
+A feature is big when any of these is true: it is too large for one PR, or it adds a service, a table or a public API. A small change that you split only because it has several owners is not big. When you are not sure, ask the user.
 
 Do not write product code before the user approves the design. A throwaway prototype that answers a design question is fine.
 
