@@ -4,7 +4,7 @@ One engineering workflow for AI coding agents: understand, design, build, check,
 
 - **`gl-mode`** is the entry point. It matches a task to its steps and names the skills to use.
 - **`craft-code`** is how code gets written, in any language. Go rules are in its `GO.md`.
-- **`full-pr`** takes a change to a green PR and stops, so you can review it.
+- **`full-pr`** takes a change to a PR that is ready for review and stops, so you can review it.
 - **`full-send`** continues until the PR merges. It asks people for review in Slack, and a human always approves.
 - **`gl-mode/PR-RULES.md`** holds the only copy of the rules for size, readiness, branch updates, approval and merging.
 

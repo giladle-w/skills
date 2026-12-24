@@ -38,7 +38,7 @@ When two instructions disagree, follow the first one in this list that covers th
 | A plan for several PRs | `playbooks/multi-phase-plan.md` |
 | A live process or a captured trace | `playbooks/runtime-forensics.md` or `playbooks/trace-forensics.md` |
 | Pixel-exact UI work | `playbooks/visual-parity.md` |
-| A PR that already exists | **full-pr** to make it green for the user's review, **full-send** to continue until it merges, **babysit-pr** to watch it, `playbooks/babysit.md` for a stack or a single status check, **takeover** for someone else's, **modernize** for an old one |
+| A PR that already exists | **full-pr** to make it ready for the user's review, **full-send** to continue until it merges, **babysit-pr** to watch it, `playbooks/babysit.md` for a stack or a single status check, **takeover** for someone else's, **modernize** for an old one |
 | Long unattended work | `playbooks/autonomous-run.md` with **show-me-your-work** |
 | Stopping early | `playbooks/pause-safely.md` |
 | Writing or testing a skill | `playbooks/authoring-a-skill.md` or `playbooks/eval.md` |
@@ -51,7 +51,7 @@ When two instructions disagree, follow the first one in this list that covers th
 2. **Design.** For a big feature, write both designs and wait for the user's approval. Use **architect** when the change crosses a function boundary. Prototype a choice that an experiment can settle.
 3. **Build.** Use **craft-code** for every code change. Use **tdd** for behavior with a cheap test, and **diagnosing-bugs** for a bug.
 4. **Check.** Run the real app, endpoint or script and read its output. If you cannot check something, tell the user before you open a PR. Use **blast-radius** when the change can break code outside the diff. Use **code-review** to check the repository's standards and the ticket. **full-pr** and **full-send** run **council** and two regression reviewers on every change. When neither one runs, use **council** if the user asks for it or the change touches auth, money, stored data or concurrency.
-5. **Ship.** Use **full-pr**, which stops at a green PR for the user to review. Use **full-send** only when the user asks for it.
+5. **Ship.** Use **full-pr**, which stops when the PR is ready for the user to review. Use **full-send** only when the user asks for it.
 6. **Close.** Use **handoff** to move the work to a new session. Use **retro** to find what slowed the session down, and **correct** to turn a repeated mistake into a check.
 
 ## Subagents

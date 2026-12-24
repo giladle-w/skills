@@ -1,11 +1,11 @@
 ---
 name: full-pr
-description: "Take a change to a green PR and hand it to the user for their own review. Prove the change, have four agents review it, open the PR, and fix CI, conflicts and comments until it is ready. Never merges and never sends a Slack message. Use when the user says 'full pr', 'full-pr' or 'full stop', or asks for a PR without saying to merge it."
+description: "Take a change to a PR that is ready for review and hand it to the user for their own review. Prove the change, have four agents review it, open the PR, and fix CI, conflicts and comments until it is ready. Never merges and never sends a Slack message. Use when the user says 'full pr', 'full-pr' or 'full stop', or asks for a PR without saying to merge it."
 ---
 
 # Full PR
 
-Finish the change, keep working until its PR is green, then give it to the user to review. Follow [PR-RULES.md](../gl-mode/PR-RULES.md) throughout. To go on until the PR merges, the user says "full send", which runs **full-send**.
+Finish the change, keep working until its PR is ready for review, then give it to the user to review. Follow [PR-RULES.md](../gl-mode/PR-RULES.md) throughout. To go on until the PR merges, the user says "full send", which runs **full-send**.
 
 ## What this authorizes
 
@@ -23,7 +23,7 @@ If the PR already exists and auto-merge is on, turn it off before you start.
 2. **Prove it.** Run the changed behavior in the real app, endpoint or script. Save the output for the PR body.
 3. **Review it.** Run the four reviewers in the next section, and fix or reject every finding.
 4. **Open the PR.** Check the list under "Before you open a PR" in the PR rules first. Use **file-pr**. If the PR exists, update it.
-5. **Get it green.** Use **babysit-pr**. Fix failing checks and conflicts. Answer every review comment, and resolve its thread after the fix is pushed or the reply is posted. This step ends when the required checks pass, apart from checks that wait for an approval, the PR is not a draft and has no conflicts, and no review thread is open.
+5. **Get it ready.** Use **babysit-pr**. Fix failing checks and conflicts. Answer every review comment, and resolve its thread after the fix is pushed or the reply is posted. This step ends when the PR is ready for review, as **babysit-pr** defines it. Do not wait for an approval.
 6. **Hand it over.** Stop the watcher and send the reply below.
 
 **Reply:** the PR link first, then what changed, the proof, what the reviewers found, the size of the diff, and the one or two places that most need the user's eye.

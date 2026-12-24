@@ -1,13 +1,13 @@
 ---
 name: full-send
-description: "Take a PR all the way to merged: keep it green, ask people for review in Slack, and let auto-merge land it after a human approves. Use only when the user says 'full send' or 'full-send', or asks to keep going until the PR merges."
+description: "Take a PR all the way to merged: get it ready, ask people for review in Slack, and let auto-merge land it after a human approves. Use only when the user says 'full send' or 'full-send', or asks to keep going until the PR merges."
 ---
 
 # Full send
 
 Finish the change and keep working on its PR until it merges. A human approval is the only step you wait for. Follow [PR-RULES.md](../gl-mode/PR-RULES.md) throughout.
 
-If the user says not to merge, do not merge by any method, and turn auto-merge off if it is on. Stop and report when the PR is green and approved.
+If the user says not to merge, do not merge by any method, and turn auto-merge off if it is on. Stop and report when the PR is green.
 
 ## What this authorizes
 
@@ -21,10 +21,10 @@ It does not authorize deploys, data deletion, other Slack messages, or changes t
 
 ## Steps
 
-1. **Get the PR green.** Follow steps 1 to 5 of [full-pr](../full-pr/SKILL.md), which include its four-agent review, but turn auto-merge off only when the PR rules or the user require it.
-2. **Turn on auto-merge** when the PR rules allow it.
-3. **Ask for review.** Do this once the required checks pass, apart from checks that wait for an approval. See the next section.
-4. **Stay until it merges.** Keep watching. Fix new failures, conflicts and comments. When the PR merges, read its state from GitHub to confirm it.
+1. **Get the PR ready.** Follow steps 1 to 5 of [full-pr](../full-pr/SKILL.md), which include its four-agent review, but turn auto-merge off only when the PR rules or the user require it.
+2. **Turn on auto-merge.** The PR rules say whether to do it now or after a human approves.
+3. **Ask for review.** Do this once the PR is ready for review. See the next section.
+4. **Stay until it merges.** Keep watching until the PR is green, as **babysit-pr** defines it, and then until it merges. Fix new failures, conflicts and comments. When the PR merges, read its state from GitHub to confirm it.
 5. **Report.** Give the PR link, the merge commit, the proof, who was asked for review, and the choices you made.
 
 ## Ask for review in Slack
