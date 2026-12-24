@@ -5,7 +5,7 @@ description: File a concise pull request. Use when the user asks to file, open, 
 
 # File PR
 
-Follow [PR-RULES.md](../gl-mode/PR-RULES.md). The repository's PR template and title format win over the format below.
+Follow [PR-RULES.md](../gl-mode/PR-RULES.md). Use the repository's PR template. Its sections and title format win over the format below.
 
 Before filing, check whether a PR for this branch already exists. Review the
 diff locally against the base branch (usually `origin/main`) to make sure its
@@ -52,7 +52,7 @@ substitute another model's name.
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.
 
-The PR rules say when to use a draft. If `gh pr create` fails
+Open the PR only when the list under "Before you open a PR" in the PR rules is met. If `gh pr create` fails
 because the GraphQL rate limit is used up, open it through REST with
 `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. Then continue
 with `full-pr`, unless the user asked only to open the PR.

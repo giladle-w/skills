@@ -11,10 +11,10 @@ Follow [PR-RULES.md](../gl-mode/PR-RULES.md) for branch updates, drafts, approva
 
 Never write your own polling or `sleep` loop. Use one watcher per PR:
 
-- **In T3 Code:** Handle current checks and comments first, then call
+- **When the harness has a PR watcher tool, such as `watch_pull_request`:** Handle current checks and comments first, then call
   `watch_pull_request` and end your turn. Call `unwatch_pull_request` before
   handing off, blocking, or asking the user a question.
-- **Outside T3 Code:** Run `scripts/pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]`
+- **Otherwise:** Run `scripts/pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]`
   from this skill's directory. Use `green` when the repository has no Greptile
   or Macroscope review, because `ready` waits for one. Once the PR is green, use
   `any-change` until it merges (exit 0 = ready/merged, 1 = needs action, 2 = bad

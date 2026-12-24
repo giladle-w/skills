@@ -11,7 +11,7 @@ If the user says not to merge, do not merge by any method, and turn auto-merge o
 
 ## What this authorizes
 
-- Commit, push and rebase this task's branch.
+- Commit to this task's branch, merge the base branch into it, and push.
 - Run any test or app check the change needs.
 - Turn on auto-merge under the PR rules.
 - Send the review request in step 3 to the two people it names, once each per PR.
@@ -20,7 +20,7 @@ It does not authorize deploys, data deletion, other Slack messages, or changes t
 
 ## Steps
 
-1. **Get the PR green.** Follow steps 1 to 4 of [full-pr](../full-pr/SKILL.md), but leave auto-merge as it is.
+1. **Get the PR green.** Follow steps 1 to 5 of [full-pr](../full-pr/SKILL.md), which include its four-agent review, but leave auto-merge as it is.
 2. **Turn on auto-merge** when the PR rules allow it.
 3. **Ask for review.** Do this once the required checks pass, apart from checks that wait for an approval. See the next section.
 4. **Stay until it merges.** Keep watching. Fix new failures, conflicts and comments. When the PR merges, read its state from GitHub to confirm it.
@@ -47,4 +47,4 @@ Do not send reminders. If a push made an approval stale, tell the user at once, 
 
 ## When you are blocked
 
-Ask the user when you cannot prove the change, the goal is unclear, another PR made this one obsolete, or the next step is not authorized. Give the PR link, the blocker and your recommendation.
+Ask the user when you cannot check or prove part of the change, the goal is unclear, another PR made this one obsolete, or the next step is not authorized. Give the PR link, the blocker and your recommendation.

@@ -16,14 +16,24 @@ If the repository has no `CODEOWNERS`, the user owns the paths only when the rep
 
 The repository's PR template and title format win. Fill in every section of the template. Use the format in **file-pr** only for what the repository does not specify.
 
-## Draft or ready
+## Before you open a PR
 
-Open the PR ready for review. Use a draft only while the change is unfinished and you still expect several pushes, so that unfinished commits do not use CI. Mark the PR ready as soon as the tests for the changed code pass locally. CI can take an hour, so start it early and finish the wider checks while it runs.
+Open a PR only when all of these are true:
+
+- The change is finished, and the tests for the changed code pass locally.
+- You ran every changed behavior and read the output.
+- Every review finding is fixed, or rejected with a reason.
+- No question about the change is open.
+
+**If you cannot check something, tell the user before you open the PR.** Say what is unchecked, why, what could break, and what would make it checkable. Then wait for the user's decision. If they accept the risk, name it in the PR body. A check that only CI can run does not count as unchecked, because the PR is what runs it.
+
+When you find an unchecked behavior or an open issue on a PR that already exists, tell the user at once. Do not call the PR ready until it is settled.
+
+Open the PR ready for review, not as a draft. Keep unfinished work on the branch without a PR. If an open PR needs several more pushes, turn it back into a draft until the work is finished, so that unfinished commits do not use CI.
 
 ## Updating the branch
 
-- Rebase onto the latest base branch and push with `--force-with-lease=<branch>:<sha>`, where `<sha>` is the remote head you last read.
-- Before a rebase, check the remote branch for commits by someone else. If there are any, merge the base branch in and push without force.
+- Merge the latest base branch into the PR branch and push without force. Rebase or force-push only when the user asks for it.
 - Update the branch when it conflicts, when new base commits touch the PR's files, or when the repository requires an up-to-date branch. Do not update it only because the base moved, since each push restarts CI.
 - Resolve conflicts yourself. Keep the intent of both sides, and search the new base commits for callers of code the PR moves or deletes. Ask only when the conflict needs a product or ownership decision.
 - Before you push a hand-resolved conflict or a behavior change after an approval, turn auto-merge off and confirm that it is off. Turn it on again only after a human approves the new head. Tell the user at once.
