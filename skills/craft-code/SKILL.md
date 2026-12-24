@@ -36,7 +36,7 @@ Choose Refactor when the request asks to reshape, clean up or make mergeable cod
 ## Commit and push
 
 - **One verified unit is one commit.** Before each commit, the formatter and the fast static checks pass. A unit is the smallest step that ends with its own tests passing: the domain types compile, the core passes its unit tests, an adapter passes its component test. The commit message says what the code can do now.
-- **Push when the unit's own tests pass.** Push right away, so that CI can run the full suite while you start the next unit if it runs on branches without a PR. Never wait idle on a slow local suite.
+- **Push when the unit's own tests pass.** Push right away, so that CI can run the full suite while you start the next unit if it runs on branches without a PR. Never wait idle on a slow local suite. If a PR is already open, follow the draft rule in [PR-RULES.md](../gl-mode/PR-RULES.md) first.
 - **CI decides when the work is done.** Once a PR is open, a failing CI run gets a follow-up commit. To update the branch, follow [PR-RULES.md](../gl-mode/PR-RULES.md).
 
 ## Principles

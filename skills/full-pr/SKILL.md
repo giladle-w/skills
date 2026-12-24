@@ -23,8 +23,8 @@ If the PR already exists and auto-merge is on, turn it off before you start.
 2. **Prove it.** Run the changed behavior in the real app, endpoint or script. Save the output for the PR body.
 3. **Review it.** Run the four reviewers in the next section, and fix or reject every finding.
 4. **Open the PR.** Check the list under "Before you open a PR" in the PR rules first. Use **file-pr**. If the PR exists, update it.
-5. **Get it green.** Use **babysit-pr**. Fix failing checks and conflicts. Answer every review comment, and resolve its thread after the fix is pushed or the reply is posted. This step ends when the required checks pass, apart from checks that wait for an approval, the PR is not a draft and has no conflicts, and no review thread is open. Stop the watcher then.
-6. **Hand it over.** Stop here and send the reply below.
+5. **Get it green.** Use **babysit-pr**. Fix failing checks and conflicts. Answer every review comment, and resolve its thread after the fix is pushed or the reply is posted. This step ends when the required checks pass, apart from checks that wait for an approval, the PR is not a draft and has no conflicts, and no review thread is open.
+6. **Hand it over.** Stop the watcher and send the reply below.
 
 **Reply:** the PR link first, then what changed, the proof, what the reviewers found, the size of the diff, and the one or two places that most need the user's eye.
 
@@ -41,7 +41,7 @@ Start four reviewers in parallel. Give each one the goal, the diff, and the way 
 
 Check every finding against the code before you act on it. If Astra or Neon is not available, use another model from the same provider and tell the user.
 
-Run one round. Run a second round only when a fix changed behavior, and give the reviewers only that fix. If the second round still finds a real problem, fix it and tell the user before you go on. These limits replace the scores and repeated rounds in **council**. A later push that changes behavior gets one round of its own. Put a short summary of the findings in the PR body.
+Run one round. Run a second round only when a fix changed behavior, and give the reviewers only that fix. If the second round still finds a real problem, fix it and tell the user before you go on. These limits replace the scores, the repeated rounds and the PR table in **council**. After the PR is open, run one round on any fix that changes behavior before you push it. Put a short summary of the findings in the PR body.
 
 ## When you are blocked
 

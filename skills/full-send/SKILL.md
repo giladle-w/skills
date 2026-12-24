@@ -13,6 +13,7 @@ If the user says not to merge, do not merge by any method, and turn auto-merge o
 
 - Commit to this task's branch, merge the base branch into it, and push.
 - Run any test or app check the change needs.
+- Reply to review comments on this PR with **leaving-pr-comments**.
 - Turn on auto-merge under the PR rules.
 - Send the review request in step 3 to the two people it names, once each per PR.
 
