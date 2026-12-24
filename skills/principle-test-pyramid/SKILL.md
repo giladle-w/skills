@@ -1,12 +1,12 @@
 ---
 name: principle-test-pyramid
-description: "Apply when planning or writing tests for a feature. Each layer of the pyramid answers one question, and each case is tested once at the cheapest layer that can observe it, so coverage reaches 99% without wasted CPU."
+description: "Apply when planning or writing tests for a feature. Each layer of the pyramid answers one question, and each case is tested once at the cheapest layer that can observe it, so tests stay fast."
 disable-model-invocation: true
 ---
 
 # Test Pyramid
 
-Each layer of the pyramid answers one question that no cheaper layer can answer. A case is tested once, at the cheapest layer that can observe it. That one rule is how coverage reaches 99% without burning CPU.
+Each layer of the pyramid answers one question that no cheaper layer can answer. A case is tested once, at the cheapest layer that can observe it. That one rule keeps the suite fast. There is no coverage target, and **tdd** says which tests stay.
 
 | Layer      | Question it answers                                   | Scope                                     | Count          |
 | ---------- | ----------------------------------------------------- | ----------------------------------------- | -------------- |
@@ -56,7 +56,7 @@ Each layer of the pyramid answers one question that no cheaper layer can answer.
 
 - **Gate the expensive layers.** Unit and behavioral tests run on every `go test ./...`. Component, contract and E2E tests skip under `testing.Short()`, or sit behind a `//go:build integration` tag.
 - **Run in parallel.** Call `t.Parallel()` in every plain test and subtest that shares no state. Run Ginkgo suites in parallel with `go run github.com/onsi/ginkgo/v2/ginkgo -p ./...`, which uses the Ginkgo version pinned in `go.mod`.
-- **Measure coverage across packages, test helpers excluded**: `go test -coverpkg=$(go list ./internal/... | grep -v porttest | paste -sd, -) -coverprofile=cover.out ./...`, then `go tool cover -func=cover.out`. The last 1% belongs to lines that are unreachable by construction, such as the `panic` after an exhaustive switch over a sealed sum type. Every other uncovered line is a missing test. When a line is uncovered, add a unit row if it is core and a behavioral case if it is app. Reach for a higher layer only when nothing cheaper can reach the line.
+- **Measure coverage across packages, test helpers excluded**: `go test -coverpkg=$(go list ./internal/... | grep -v porttest | paste -sd, -) -coverprofile=cover.out ./...`, then `go tool cover -func=cover.out`. Use the report to find untested behavior, not to reach a number. When an uncovered line holds a rule a caller relies on, add a unit row if it is core and a behavioral case if it is app. Reach for a higher layer only when nothing cheaper can reach the line.
 - **Always run with the race detector**: `go test -race`.
 
 The test: pick any edge case and find where it is tested. If it is tested at more than one layer, or at a layer above unit, move it down.

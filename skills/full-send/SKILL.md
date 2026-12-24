@@ -1,56 +1,51 @@
 ---
 name: full-send
-description: Trigger this if the user says 'full send'.
+description: "Take a PR all the way to merged: get it ready, ask people for review in Slack, and let auto-merge land it after a human approves. Use only when the user says 'full send' or 'full-send', or asks to keep going until the PR merges."
 ---
 
-# Full Send
+# Full send
 
-Complete the task end-to-end unattended, from current state to a merged PR.
-Only assume this autonomy when the user explicitly says "full send".
+Finish the change and keep working on its PR until it merges. A human approval is the only step you wait for. Follow [PR-RULES.md](../gl-mode/PR-RULES.md) throughout.
 
-## Permissions granted
+If the user says not to merge, do not merge by any method, and turn auto-merge off if it is on. Stop and report when the PR is green.
 
-- Merge the PR once the merge gate passes.
-- Force-push this task's branch with `--force-with-lease` after a rebase.
-- Run whatever direct proof or tests the change needs without asking first
-  (including browser, simulator/device, app, or dev-server checks). This
-  overrides ask-first test rules, not repo rules on *how* to test or what
-  permanent CI tests to keep.
+## What this authorizes
+
+- Commit to this task's branch, merge the base branch into it, and push.
+- Run any test or app check the change needs.
+- Reply to review comments on this PR with **leaving-pr-comments**.
+- Turn on auto-merge under the PR rules.
+- Send the review request in step 3 to the two people it names, once each per PR.
+
+It does not authorize deploys, data deletion, other Slack messages, or changes to other PRs.
 
 ## Steps
 
-1. **Finish the change:** Create a branch if on the default branch. Make the
-   smallest change that solves the goal.
-2. **Prove it:** Verify every change directly (repro before/after, repo checks,
-   or running the app for UI/runtime work). Delete temporary repro tests unless
-   they clear the repo's testing bar.
-3. **Open the PR:** Rebase onto the latest default branch and open a real PR
-   (not a draft) with a short problem/fix summary, a Verification note
-   (`Tests kept: none` is fine), and your model/harness blurb. Attach
-   screenshots when they help and you have a way to upload them.
-4. **Babysit to green:** Once the PR is filed, use `babysit-pr`
-   (`watch_pull_request` in T3 Code) to stay active through CI and review bots.
-   Prove any fixes before pushing.
-5. **Merge:** When the merge gate passes, merge via the repo's normal method
-   (never `--admin`). If a merge queue or auto-merge is used, wait until GitHub
-   shows the PR as merged.
-6. **Report:** Share the PR link, merge commit, proof, and decisions made.
+1. **Get the PR ready.** Follow steps 1 to 5 of [full-pr](../full-pr/SKILL.md), which include its four-agent review, but turn auto-merge off only when the PR rules or the user require it.
+2. **Turn on auto-merge.** The PR rules say whether to do it now or after a human approves.
+3. **Ask for review.** Do this once the PR is ready for review. See the next section.
+4. **Stay until it merges.** Keep watching until the PR is green, as **babysit-pr** defines it, and then until it merges. Fix new failures, conflicts and comments. When the PR merges, read its state from GitHub to confirm it.
+5. **Report.** Give the PR link, the merge commit, the proof, who was asked for review, and the choices you made.
 
-## Merge gate
+## Ask for review in Slack
 
-All true on the latest commit:
+Send one direct message to each of these people:
 
-- Proof covers every change in the diff.
-- Required checks are green and review bots finished (each finding fixed or
-  dismissed with a reason; ignore bot "needs human review" stamps if confident).
-- No human review still requests changes.
-- Branch is up to date with the default branch and mergeable (`BEHIND` or
-  `DIRTY` means rebase and re-verify).
+1. **The default reviewer** named in the user's global instructions. If none is named, ask the user once.
+2. **The best owner of the code.** Pick the person who can approve the PR and knows the changed lines best. Read `CODEOWNERS` for the changed paths, then compare its people with the recent authors and reviewers of those files from `git log` and merged PRs. If the best owner is the default reviewer, send one message.
 
-## Asking the user
+Skip the user, the PR author, bots, people who have left, and anyone who cannot approve the PR. If that leaves nobody, tell the user.
 
-If blocked (cannot prove the change, merge gate cannot pass, ambiguous goal,
-obsolete PR, or out-of-scope action like prod/data deletion), stop watching the
-PR and use the harness question tool with the PR link, blocker, and options
-(recommendation first). Decide everything else yourself and list those calls in
-the final report.
+Find each person with the Slack user search, and match the full name or email. If two people match, ask the user which one. Never guess.
+
+Before you send, check whether you or the user already sent this PR to that person.
+
+Write two sentences at most, in the user's voice, and then the link. Say what gets better for users or the team, and how big the review is. Name the part that needs the person's eye when there is one. Leave out CI status, process and flattery.
+
+> Hey Dana, retried payments no longer charge the customer twice. It's about 80 lines, and the retry key in `charge.go` is the part worth your eye: <link>
+
+Do not send reminders. If a push made an approval stale, tell the user at once, because the reviewer has to look again. If the PR waits for more than one working day, tell the user and suggest a person to ask.
+
+## When you are blocked
+
+Ask the user when you cannot check or prove part of the change, the goal is unclear, another PR made this one obsolete, or the next step is not authorized. Give the PR link, the blocker and your recommendation.

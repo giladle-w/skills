@@ -5,6 +5,10 @@ description: File a concise pull request. Use when the user asks to file, open, 
 
 # File PR
 
+This skill only writes and opens the PR. `full-pr` and `full-send` review the change first and then use it, so start from one of them unless the user asked only to open the PR.
+
+Follow [PR-RULES.md](../gl-mode/PR-RULES.md). Use the repository's PR template. Its sections and title format win over the format below.
+
 Before filing, check whether a PR for this branch already exists. Review the
 diff locally against the base branch (usually `origin/main`) to make sure its
 contents match the goal.
@@ -50,10 +54,9 @@ substitute another model's name.
 Before submission, check the title, description, quotes, and attachments for
 secrets and private details.
 
-Open a real PR rather than a draft so review bots run. If `gh pr create` fails
+Open the PR only when the list under "Before you open a PR" in the PR rules is met. If `gh pr create` fails
 because the GraphQL rate limit is used up, open it through REST with
-`gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user also asked
-to babysit it, continue with the `babysit-pr` skill.
+`gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
 
 Do not post a follow-up PR comment unless it serves the user's request. When a
 comment is needed, use the `leaving-pr-comments` skill.

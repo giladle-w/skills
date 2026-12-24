@@ -29,7 +29,7 @@ permanent tests on narrow fixes or UI polish when proof is provided.
 ## Reporting
 
 Report all results in the thread. If a PR is open, edit the PR description (do
-not post a comment) to place this table before the final attribution line:
+not post a comment) to place this table inside the repository's template, before the final attribution line:
 
 ```markdown
 ## Council review
