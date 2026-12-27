@@ -11,13 +11,18 @@ Follow [PR-RULES.md](../gl-mode/PR-RULES.md) for branch updates, drafts, approva
 
 Never write your own polling or `sleep` loop. Use one watcher per PR:
 
-- **When the harness has a PR watcher tool, such as `watch_pull_request`:** Handle
-  current checks and comments first, then start the watcher and end your turn.
-  Stop the watcher before handing off, blocking, or asking the user a question.
+- **When you wait for a person's review:** Run `pr-wait` with `--until any-change`,
+  even if the harness has a watcher tool. Never use `green` for this. It prints a
+  review without waking you.
+- **When you wait for CI and the harness has a PR watcher tool, such as
+  `watch_pull_request`:** Handle current checks and comments first, then start
+  the watcher and end your turn. Stop the watcher before handing off, blocking,
+  or asking the user a question.
 - **Otherwise:** Run `scripts/pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]`
   from this skill's directory. It exits 0 when the state is reached or the PR
-  merged, 1 when you need to act, and 2 on bad input. After `green`, use
-  `any-change` until the PR merges.
+  merged, 1 when you need to act, and 2 on bad input. Use `ready` to wait for CI.
+  `any-change` exits at each new event, so handle the event and start it again
+  until the PR merges.
 
 A watcher tool may use its own meaning of ready. Check the two states below
 yourself before you report one.
@@ -28,8 +33,8 @@ yourself before you report one.
   conflicts, and every comment is answered with its thread resolved. `full-pr`
   stops here.
 - **Green:** ready, a code owner of each changed file approved, nobody
-  requests changes, and GitHub says the PR can merge now. `full-send` waits for
-  this.
+  requests changes, and GitHub says the PR can merge now. `full-send` needs this
+  before it merges.
 
 GitHub alone does not prove green. It can allow a merge with open threads, and a
 stacked PR can be mergeable with no approval. When the base branch does not
