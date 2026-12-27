@@ -67,6 +67,10 @@ Prefer a fresh agent for the review of a diff that changes behavior, because the
 - Use the session's own model unless the user names one or the skill asks for different providers.
 - Read the diff yourself. A subagent's report is not proof.
 
+## When you are blocked
+
+If something blocks you, such as a missing GitHub permission, an expired Slack sign-in or a lost computer, try to solve it yourself with the access you already have. If you can't, save your work by committing and pushing it to your branch, then finish everything that isn't blocked. Leave only the smallest possible part waiting for the user. When that is all that remains, ask once: what is blocked, the exact error, and what they need to do.
+
 ## Autonomy
 
 Do reversible work without asking. Ask before you deploy, delete data, force-push, or send a message the user has not authorized. Settle a question by running something before you ask it. Say no when an idea does not help, and give the reason.
