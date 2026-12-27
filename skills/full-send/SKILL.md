@@ -15,7 +15,7 @@ If the user says not to merge, do not merge by any method, and turn auto-merge o
 - Run any test or app check the change needs.
 - Reply to review comments on this PR with **leaving-pr-comments**.
 - Turn on auto-merge under the PR rules.
-- Send the review request in step 3 to the two people it names, once each per PR.
+- Send the Slack review request in step 3 to the people it names, without asking the user first. Send one message per person for each approval the PR needs.
 
 It does not authorize deploys, data deletion, other Slack messages, or changes to other PRs.
 
@@ -44,7 +44,7 @@ Write two sentences at most, in the user's voice, and then the link. Say what ge
 
 > Hey Dana, retried payments no longer charge the customer twice. It's about 80 lines, and the retry key in `charge.go` is the part worth your eye: <link>
 
-Do not send reminders. If a push made an approval stale, tell the user at once, because the reviewer has to look again. If the PR waits for more than one working day, tell the user and suggest a person to ask.
+Do not send reminders. Message a person again only if their approval was dismissed, and then say what changed since they approved. Tell the user when that happens. If the PR waits for more than one working day, tell the user and suggest a person to ask.
 
 ## When you are blocked
 
