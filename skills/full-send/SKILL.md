@@ -17,6 +17,7 @@ If the user says not to merge, do not merge by any method, and turn auto-merge o
 - Turn on auto-merge under the PR rules.
 - Create one Routine that checks this PR every 30 minutes, and delete it when the PR merges or closes.
 - Send the Slack review request in step 3 to the people it names, without asking the user first. Send one message per person for each approval the PR needs.
+- Send the Slack re-review requests described under "Ask for a re-review", without asking the user first.
 
 It does not authorize deploys, data deletion, other Slack messages, or changes to other PRs.
 
@@ -45,14 +46,20 @@ Write two sentences at most, in the user's voice, and then the link. Say what ge
 
 > Hey Dana, retried payments no longer charge the customer twice. It's about 80 lines, and the retry key in `charge.go` is the part worth your eye: <link>
 
-Do not send reminders. Message a person again only if their approval was dismissed, and then say what changed since they approved. Tell the user when that happens. If the PR waits for more than one working day, tell the user and suggest a person to ask.
+### Ask for a re-review
+
+When you have fixed or answered every point in a person's review, pushed, and CI passes, send that person one Slack message asking for a re-review. Say what changed since their review, and link the PR. Send one message per review round, not one per comment. Skip it if they have already approved and the approval still stands.
+
+If a person's approval was dismissed, send them one message that says what changed since they approved, and tell the user.
+
+Do not send any other reminders. If the PR waits for more than one working day, tell the user and suggest a person to ask.
 
 ## Wait for the review
 
 1. Stop the harness's own PR watcher if one is running, because it can ignore comments and approvals.
 2. Right after you send the Slack request, run the **babysit-pr** script in the background: `pr-wait <pr> --until any-change`. Set it to wake you when it exits, then end your turn.
 3. If the harness can schedule a Routine that continues this task, create one that runs every 30 minutes. Its prompt: check the PR for a review or comment with no answer, handle it, start `pr-wait` again if it is not running, and end silently if there is nothing to do.
-4. On each wake, read every new review and comment, including approvals. Fix or answer each one at once, then start `pr-wait` again.
+4. On each wake, read every new review and comment, including approvals. Fix or answer each one at once, ask for a re-review when the rules above say so, then start `pr-wait` again.
 5. When the PR merges or closes, stop `pr-wait` and delete the Routine.
 
 ## When you are blocked
