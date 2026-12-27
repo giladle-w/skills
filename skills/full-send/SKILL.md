@@ -15,6 +15,7 @@ If the user says not to merge, do not merge by any method, and turn auto-merge o
 - Run any test or app check the change needs.
 - Reply to review comments on this PR with **leaving-pr-comments**.
 - Turn on auto-merge under the PR rules.
+- Create one Routine that checks this PR every 30 minutes, and delete it when the PR merges or closes.
 - Send the Slack review request in step 3 to the people it names, without asking the user first. Send one message per person for each approval the PR needs.
 
 It does not authorize deploys, data deletion, other Slack messages, or changes to other PRs.
@@ -24,7 +25,7 @@ It does not authorize deploys, data deletion, other Slack messages, or changes t
 1. **Get the PR ready.** Follow steps 1 to 5 of [full-pr](../full-pr/SKILL.md), which include its four-agent review, but turn auto-merge off only when the PR rules or the user require it.
 2. **Turn on auto-merge.** The PR rules say whether to do it now or after a human approves.
 3. **Ask for review.** Do this once the PR is ready for review. See the next section.
-4. **Stay until it merges.** Keep watching until the PR is green, as **babysit-pr** defines it, and then until it merges. Fix new failures, conflicts and comments. When the PR merges, read its state from GitHub to confirm it.
+4. **Stay until it merges.** Wait for the review as described under "Wait for the review". Fix new failures, conflicts and comments. When the PR merges, read its state from GitHub to confirm it.
 5. **Report.** Give the PR link, the merge commit, the proof, who was asked for review, and the choices you made.
 
 ## Ask for review in Slack
@@ -45,6 +46,14 @@ Write two sentences at most, in the user's voice, and then the link. Say what ge
 > Hey Dana, retried payments no longer charge the customer twice. It's about 80 lines, and the retry key in `charge.go` is the part worth your eye: <link>
 
 Do not send reminders. Message a person again only if their approval was dismissed, and then say what changed since they approved. Tell the user when that happens. If the PR waits for more than one working day, tell the user and suggest a person to ask.
+
+## Wait for the review
+
+1. Stop the harness's own PR watcher if one is running, because it can ignore comments and approvals.
+2. Right after you send the Slack request, run the **babysit-pr** script in the background: `pr-wait <pr> --until any-change`. Set it to wake you when it exits, then end your turn.
+3. If the harness can schedule a Routine that continues this task, create one that runs every 30 minutes. Its prompt: check the PR for a review or comment with no answer, handle it, start `pr-wait` again if it is not running, and end silently if there is nothing to do.
+4. On each wake, read every new review and comment, including approvals. Fix or answer each one at once, then start `pr-wait` again.
+5. When the PR merges or closes, stop `pr-wait` and delete the Routine.
 
 ## When you are blocked
 
