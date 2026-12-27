@@ -5,6 +5,8 @@ description: Take over existing work. Use when the user asks to take over a PR, 
 
 # Takeover
 
+Follow [PR-RULES.md](../gl-mode/PR-RULES.md) for every branch update.
+
 Take responsibility for finishing the original goal while preserving the
 original contributors' credit. Do not defend an implementation just because
 another agent already built it.
@@ -34,8 +36,8 @@ Independently verify the original failure and realistic workflows, following
 repository guidance and permissions. Green mocked tests do not prove the user
 experience works. State what remains unverified.
 
-When the requested finish includes a PR, use `file-pr` to file or update it,
-then `babysit-pr` rather than stopping at creation. Use `leaving-pr-comments`
+When the requested finish includes a PR, use `full-pr` to file or
+update it and finish it, unless the user asked only to open it. Use `leaving-pr-comments`
 for replies. Merge or close the original PR only when authorized.
 
 Report what you inherited, what you changed, how you verified it, how credit

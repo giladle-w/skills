@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # TypeScript best practices
 
-Apply the **type-system-discipline** principle skill first.
+Apply the **precise-types** principle skill first.
 
 | Rule | Summary |
 |------|---------|
